@@ -1,50 +1,35 @@
-# Welcome to your Expo app 👋
+# EasyLocations (Expo + Supabase)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## O que faz
+App móvel que busca localização, geocodifica endereços, exibe em mapa e salva em Supabase.
 
-## Get started
+## Rodando localmente
+1. clonar repo
+2. npm install
+3. configurar SUPABASE_URL e SUPABASE_ANON_KEY em App.js ou config
+4. npx expo start -> abrir no celular
 
-1. Install dependencies
+## Recursos
+- expo-location (permissões GPS)
+- Geocodificação: Nominatim (OpenStreetMap)
+- Mapas: react-native-maps (nativo) + Leaflet via WebView
+- Backend: Supabase (tabela `locations`)
 
-   ```bash
-   npm install
-   ```
+## Scripts úteis
+- `npm start`
+- `npm run android` / `npm run ios` (se usar bare workflow)
 
-2. Start the app
+## 🔍 Comparativo entre APIs de Mapas
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Critério | react-native-maps (Google) | Leaflet + OpenStreetMap (WebView) |
+|---------|-----------------------------|------------------------------------|
+| **Custo** | Pode exigir Google API Key após free tier | Totalmente gratuito (OSM) |
+| **Integração com Expo** | Boa no mobile, mas não funciona no Expo Web | Funciona no mobile e no Expo Web via WebView |
+| **Desempenho (Mobile)** | Excelente, nativo, suave | Menor desempenho por rodar em WebView |
+| **Desempenho (Web)** | Não funciona no Expo Web | Funciona normalmente |
+| **Qualidade do mapa** | Alta (Google Maps) | Boa, depende do tile server do OSM |
+| **Customização** | Alta (markers, polylines, mapas estilizados) | Alta (plugins Leaflet), mas via JS |
+| **Facilidade de uso** | API simples e direta | Fácil, mas é HTML/JS dentro do WebView |
+| **Recursos avançados** | Street View, rotas, locais, camadas 3D | Plugins, heatmaps, clusters, mas sem Street View |
+| **Limitações** | Requer chave e pode ter custo | Uso deve respeitar limites do OSM |
+| **Melhor para** | Apps nativos focados em mobile | Apps híbridos ou web-first / Leves / Gratuitos |
